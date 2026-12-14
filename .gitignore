@@ -5,6 +5,9 @@ secrets*
 __pycache__/
 .venv/
 data/
+# Schwab 登入 token、真實帳戶紀錄
+schwab_token.json
+live_log.csv
 # 個人筆記，不公開
 CLAUDE.md
 *.txt

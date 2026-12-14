@@ -2,3 +2,5 @@ yfinance
 pandas
 numpy
 matplotlib
+python-dotenv
+schwab-py<2.0

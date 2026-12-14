@@ -26,8 +26,15 @@ print("訊號:", "持有 SPY" if signal == "HOLD_SPY" else "空手（現金）")
 if prev and prev["date"] == str(day):
     print("\n今天已經記過了，不重複寫入。")
 else:
-    action = "首次進場" if prev is None else ("換倉" if prev["signal"] != signal else "不動")
-    print("動作:", action, "→ 換倉或首次進場才需要在 TWS 模擬帳戶下單（明天開盤成交）")
+    if prev is None:
+        action = "首次進場" if signal == "HOLD_SPY" else "不動"  # 一開始就是現金，空手不用下單
+    else:
+        action = "換倉" if prev["signal"] != signal else "不動"
+    if action == "不動":
+        print("動作: 不動 → 今天不用下單")
+    else:
+        todo = "買進 SPY" if signal == "HOLD_SPY" else "賣出全部 SPY"
+        print(f"動作: {action} → 在 TWS 模擬帳戶{todo}（市價單，下一個交易日開盤成交）")
     new = not os.path.exists(LOG)
     with open(LOG, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
