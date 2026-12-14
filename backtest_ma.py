@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-COST = 0.0  # 11/28 改成 0.0005（每次換倉扣 0.05% 手續費＋滑價），看結果差多少
+COST = 0.0005  # 11/28 改成 0.0005（每次換倉扣 0.05% 手續費＋滑價），看結果差多少
 
 prices = pd.read_csv("data/prices.csv", index_col=0, parse_dates=True)
 spy = prices["SPY"].dropna()
