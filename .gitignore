@@ -1,0 +1,11 @@
+# 不要上傳到 GitHub 的東西
+.env
+*.key
+secrets*
+__pycache__/
+.venv/
+data/
+# 個人筆記，不公開
+CLAUDE.md
+*.txt
+!requirements.txt
