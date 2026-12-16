@@ -1,4 +1,4 @@
-# Step 3：下載 SPY、QQQ、TLT、GLD 從 2005 年到今天的每日收盤價
+# Download daily closing prices for SPY, QQQ, TLT and GLD from 2005 to today -> data/prices.csv
 import os
 import yfinance as yf
 
@@ -9,8 +9,8 @@ prices = yf.download(tickers, start="2005-01-01", auto_adjust=True, progress=Fal
 prices = prices.dropna(how="all")
 
 if prices.empty:
-    print("下載到的資料是空的：等幾分鐘再試一次（網路或 yfinance 暫時出問題）")
+    print("Downloaded data is empty: wait a few minutes and try again (network or yfinance problem)")
 else:
     prices.to_csv("data/prices.csv")
     print(prices.tail())
-    print(f"\n已存到 data/prices.csv，共 {len(prices)} 天，最後一天 {prices.index[-1].date()}")
+    print(f"\nSaved to data/prices.csv: {len(prices)} days, last day {prices.index[-1].date()}")
